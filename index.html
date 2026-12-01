@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arina Kovrizhkina // Visual Language & Digital Identity</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="preview-stage" id="stage">
+    <header class="site-header">
+      <div class="stamp">Arina Kovrizhkina // 2026</div>
+      <div class="logo">Visual Language &amp; Digital Identity</div>
+    </header>
+    <div class="desk-area" id="desk"></div>
+  </main>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <button class="lb-close" onclick="closeLightbox(event)">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev" onclick="stepLightbox(-1, event)">&lsaquo;</button>
+    <img id="lbImg" src="" alt="Preview">
+    <button class="lb-nav lb-next" id="lbNext" onclick="stepLightbox(1, event)">&rsaquo;</button>
+    <div class="lb-counter" id="lbCounter"></div>
+  </div>
+
+  <div class="lightbox" id="sheetLightbox" onclick="closeSheetLb(event)">
+    <button class="lb-close" onclick="closeSheetLb(event)">✕</button>
+    <button class="lb-nav lb-prev" id="slbPrev" onclick="stepSheetLb(-1, event)">&lsaquo;</button>
+    <div class="sheet-lb-card" id="sheetLbCard"></div>
+    <button class="lb-nav lb-next" id="slbNext" onclick="stepSheetLb(1, event)">&rsaquo;</button>
+    <div class="lb-counter" id="slbCounter"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
