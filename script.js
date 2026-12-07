@@ -1,4 +1,70 @@
-/* === ТИПОГРАФИКА И РЕНДЕРИНГ === */
+/* === ПРОБКОВАЯ ДОСКА === */
+function buildBoard() {
+  const board = document.getElementById('corkBoard');
+  const canvas = document.getElementById('boardCanvas');
+  if (!board || !canvas) return;
+
+  board.style.backgroundImage = `url('${CORK_TEXTURE}')`;
+
+    const pCards = BOARD_POLAROIDS.map(p => {
+    const deco = p.pin
+      ? `<img class="board-pin ${p.pin.includes('silver') ? 'is-clip' : ''}" src="${p.pin}" alt="">`
+      : p.tape
+      ? `<img class="board-tape" src="${p.tape}" alt="">`
+      : '';
+    return `
+      <div class="board-polaroid" style="--bx:${p.x}%; --by:${p.y}%; --brot:${p.rot}deg;" onclick="openFolderFromBoard(${p.folderIdx})">
+        ${deco}
+        <div class="bp-frame"><img src="${p.img}" alt="${p.caption}"></div>
+        <div class="bp-caption">${fixPreps(p.caption)}</div>
+      </div>`;
+  });
+
+  const nCards = BOARD_NOTES.map(n => {
+    const deco = n.pin
+      ? `<img class="board-pin ${n.pin.includes('silver') ? 'is-clip' : ''}" src="${n.pin}" alt="">`
+      : n.tape
+      ? `<img class="board-tape" src="${n.tape}" alt="">`
+      : '';
+    return `
+      <div class="board-note" style="--bx:${n.x}%; --by:${n.y}%; --brot:${n.rot}deg; background-image:url('${n.bg}')">
+        ${deco}
+        <div class="bn-text">${fixPreps(n.text)}</div>
+      </div>`;
+  });
+
+
+  // Хаотичное чередование полароидов и бумажек для сетки
+  const mixOrder = [
+    pCards[0], nCards[0], pCards[1], nCards[1],
+    nCards[2], pCards[3], nCards[3], pCards[2],
+    pCards[4], nCards[4], pCards[5], nCards[5]
+  ];
+
+  canvas.innerHTML = mixOrder.join('');
+
+}
+
+function hideBoard() {
+  document.getElementById('corkBoard').classList.add('is-hidden');
+}
+
+function showBoard() {
+  closeAllFolders();
+  document.getElementById('corkBoard').classList.remove('is-hidden');
+}
+
+function openFolderFromBoard(folderIdx) {
+  hideBoard();
+  setTimeout(() => {
+    const folders = document.querySelectorAll('.folder-wrapper');
+    if (folders[folderIdx]) {
+      toggleFolder(folders[folderIdx].querySelector('.folder-front'));
+    }
+  }, 420);
+}
+
+/* === ТИПОГРАФИКА И РЕНДЕРИНГ ПАПОК === */
 let leftZ = 20, rightZ = 15;
 let lbImages = [], lbIdx = 0;
 let sheetLbList = [], sheetLbIdx = 0;
@@ -8,7 +74,7 @@ function fixPreps(str) {
   return (str || '').replace(rx, '$1$2\u00A0').replace(/ +([—–-])/g, '\u00A0$1');
 }
 
-function renderBlock(b) {
+function renderBlock(b, isFirstSheets = false) {
   if (b.type === 'title') return `<div class="blk-title">${fixPreps(b.val)}</div>`;
   if (b.type === 'meta') return `<div class="blk-meta">${fixPreps(b.val)}</div>`;
   if (b.type === 'text') {
@@ -25,11 +91,13 @@ function renderBlock(b) {
   if (b.type === 'gallery') {
     const cls = b.val.length === 1 ? 'blk-gallery single' : 'blk-gallery';
     const json = JSON.stringify(b.val).replace(/"/g, '&quot;');
-    const imgs = b.val.map((src, i) => `<img src="${src}" loading="lazy" alt="" onclick="openLightbox(${json}, ${i}, event)">`).join('');
+    const lazyAttr = isFirstSheets ? 'decoding="async"' : 'loading="lazy" decoding="async"';
+    const imgs = b.val.map((src, i) => `<img src="${src}" ${lazyAttr} alt="" onclick="openLightbox(${json}, ${i}, event)">`).join('');
     return `<div class="${cls}">${imgs}</div>`;
   }
   return '';
 }
+
 
 function buildDesk() {
   const desk = document.getElementById('desk');
@@ -52,13 +120,14 @@ function buildDesk() {
       const idx = folder.sheets.length - 1 - revIdx;
       const num = String(idx + 1).padStart(2, '0');
       const tabHtml = s.tab ? `<div class="sheet-divider" style="--tab-top:${tabPositions[idx]}px" onclick="jumpToSheet(${idx}, event)">${s.tab}</div>` : '';
-      return `
+                  return `
         <div class="doc-sheet" onclick="openSheetLb(this, event)">
           ${tabHtml}
           <div class="doc-header"><span>ЛИСТ №${num}</span><span>${s.tag}</span></div>
-          <div class="doc-body">${s.blocks.map(renderBlock).join('')}</div>
+          <div class="doc-body">${s.blocks.map(b => renderBlock(b, idx < 2)).join('')}</div>
           <button class="flip-btn" onclick="flipSheet(this, event)">Переложить лист ⇄</button>
         </div>`;
+
     }).join('');
 
     const photosHtml = (folder.photos || []).map((src, pi) => {
@@ -72,8 +141,18 @@ function buildDesk() {
         </div>`;
     }).join('');
 
+    const deskPositions = [
+      { x: 18, y: 12, rot: -6 },
+      { x: 50, y: 8,  rot: 4 },
+      { x: 82, y: 15, rot: -5 },
+      { x: 21, y: 52, rot: 5 },
+      { x: 52, y: 50, rot: -4 },
+      { x: 80, y: 54, rot: 6 }
+    ];
+    const p = deskPositions[fi] || { x: 50, y: 20, rot: 0 };
+
     return `
-      <div class="folder-wrapper theme-${folder.theme}" style="top:${15 + fi * 88}px; z-index:${fi + 1}">
+      <div class="folder-wrapper theme-${folder.theme}" style="--fx:${p.x}%; --fy:${p.y}%; --frot:${p.rot}deg; top:${15 + fi * 88}px; z-index:${fi + 1}">
         <div class="folder-back" style="${texStyle}">
           <div class="folder-tab" style="${texStyle}" onclick="toggleFolder(this)">${folder.title}</div>
         </div>
@@ -208,19 +287,36 @@ function closeSheetLb(e) {
     document.getElementById('sheetLightbox').classList.remove('active');
   }
 }
-
 document.addEventListener('keydown', e => {
-  if (document.getElementById('lightbox').classList.contains('active')) {
-    if (e.key === 'ArrowRight') stepLightbox(1, e);
-    if (e.key === 'ArrowLeft') stepLightbox(-1, e);
-    if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('active');
-  } else if (document.getElementById('sheetLightbox').classList.contains('active')) {
-    if (e.key === 'ArrowRight') stepSheetLb(1, e);
-    if (e.key === 'ArrowLeft') stepSheetLb(-1, e);
-    if (e.key === 'Escape') document.getElementById('sheetLightbox').classList.remove('active');
-  } else if (e.key === 'Escape') {
-    closeAllFolders();
-  }
+if (document.getElementById('lightbox').classList.contains('active')) {
+if (e.key === 'ArrowRight') stepLightbox(1, e);
+if (e.key === 'ArrowLeft') stepLightbox(-1, e);
+if (e.key === 'Escape') document.getElementById('lightbox').classList.remove('active');
+} else if (document.getElementById('sheetLightbox').classList.contains('active')) {
+if (e.key === 'ArrowRight') stepSheetLb(1, e);
+if (e.key === 'ArrowLeft') stepSheetLb(-1, e);
+if (e.key === 'Escape') document.getElementById('sheetLightbox').classList.remove('active');
+} else if (e.key === 'Escape') {
+closeAllFolders();
+}
+});
+buildBoard();
+buildDesk();
+
+window.addEventListener('load', () => {
+  const urls = [TEXTURE_URL, 'texture/wood-desk.webp'];
+  ARCHIVE_DATA.forEach(folder => {
+    const firstSheet = folder.sheets[0];
+    if (firstSheet) {
+      firstSheet.blocks.forEach(b => {
+        if (b.type === 'gallery' && b.val[0]) urls.push(b.val[0]);
+      });
+    }
+  });
+  urls.forEach(src => {
+    const img = new Image();
+    img.src = src;
+    if (img.decode) img.decode().catch(() => {});
+  });
 });
 
-buildDesk();

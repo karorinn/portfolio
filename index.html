@@ -4,20 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Arina Kovrizhkina // Visual Language & Digital Identity</title>
+  <link rel="icon" href="texture/cream-paper.jpg" type="image/jpeg">
+  <link rel="preload" as="image" href="texture/cork-board.webp">
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- ЭКРАН 1: ПРОБКОВАЯ ДОСКА -->
+  <section class="cork-board" id="corkBoard">
+    <header class="site-header board-header">
+      <div class="stamp">Arina Kovrizhkina // 2026</div>
+      <div class="logo">Visual Language &amp; Digital Identity</div>
+    </header>
+
+    <div class="board-canvas" id="boardCanvas"></div>
+
+    <button class="to-desk-btn" onclick="hideBoard()">Перейти к папкам архива ↓</button>
+  </section>
+
+  <!-- ЭКРАН 2: СТОЛ С ПАПКАМИ -->
   <main class="preview-stage" id="stage">
     <header class="site-header">
-      <div class="stamp">Arina Kovrizhkina // 2026</div>
+      <div class="header-left">
+        <button class="back-board-btn" onclick="showBoard()">← К доске</button>
+        <div class="stamp">Arina Kovrizhkina // 2026</div>
+      </div>
       <div class="logo">Visual Language &amp; Digital Identity</div>
     </header>
     <div class="desk-area" id="desk"></div>
   </main>
 
+  <!-- ЛАЙТБОКС ДЛЯ ФОТО -->
   <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
     <button class="lb-close" onclick="closeLightbox(event)">✕</button>
     <button class="lb-nav lb-prev" id="lbPrev" onclick="stepLightbox(-1, event)">&lsaquo;</button>
@@ -26,6 +45,7 @@
     <div class="lb-counter" id="lbCounter"></div>
   </div>
 
+  <!-- ЛАЙТБОКС ДЛЯ ЧТЕНИЯ ЛИСТА -->
   <div class="lightbox" id="sheetLightbox" onclick="closeSheetLb(event)">
     <button class="lb-close" onclick="closeSheetLb(event)">✕</button>
     <button class="lb-nav lb-prev" id="slbPrev" onclick="stepSheetLb(-1, event)">&lsaquo;</button>

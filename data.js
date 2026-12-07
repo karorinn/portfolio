@@ -1,3 +1,90 @@
+/* === ДАННЫЕ ПРОБКОВОЙ ДОСКИ === */
+const CORK_TEXTURE = 'texture/cork-board.webp';
+
+const BOARD_POLAROIDS = [
+  {
+    folderIdx: 0,
+    img: 'board/polaroid-1.png',
+    caption: 'Шум прибоя на фотоплёнке',
+    pin: 'decor/pins/pin-gold.png',
+    x: 4, y: 6, rot: -7
+  },
+  {
+    folderIdx: 3,
+    img: 'board/polaroid-4.png',
+    caption: 'Кадры из детства',
+    tape: 'decor/tapes/tape-quads-red.png',
+    x: 34, y: 4, rot: 4
+  },
+  {
+    folderIdx: 1,
+    img: 'board/polaroid-2.png',
+    caption: 'Холод стали и тайный обряд',
+    tape: 'decor/tapes/tape-red.png',
+    x: 68, y: 12, rot: -5
+  },
+  {
+    folderIdx: 4,
+    img: 'board/polaroid-5.png',
+    caption: 'Стежок за стежком',
+    pin: 'decor/pins/pin-gold.png',
+    x: 16, y: 55, rot: 6
+  },
+  {
+    folderIdx: 2,
+    img: 'board/polaroid-3.png',
+    caption: 'Лаймовый шум и бирюза',
+    pin: 'decor/pins/pin-gold.png',
+    x: 49, y: 50, rot: -4
+  },
+  {
+    folderIdx: 5,
+    img: 'board/polaroid-6.png',
+    caption: 'Круглая теорема',
+    tape: 'decor/tapes/tape-pink-hearts.png',
+    x: 81, y: 53, rot: 5
+  }
+];
+
+const BOARD_NOTES = [
+  {
+    bg: 'decor/paper/paper-milk.png',
+    tape: 'decor/tapes/tape-quads-pink.png',
+    text: 'Визуальный язык — мост \nмежду смыслом\nи человеком',
+    x: 19, y: 19, rot: 5
+  },
+  {
+    bg: 'decor/paper/paper-pink.png',
+    pin: 'decor/pins/pin-gold.png',
+    text: 'Главное правило — расслабиться и получать удовольствие \n от работы',
+    x: 52, y: 14, rot: -6
+  },
+  {
+    bg: 'decor/paper/paper-blue.png',
+    tape: 'decor/tapes/tape-red.png',
+    text: 'Цвет + форма +\nфактура + смысл',
+    x: 2, y: 45, rot: -6
+  },
+  {
+    bg: 'decor/paper/paper-green.png',
+    tape: 'decor/tapes/tape-red-hearts.png',
+    text: 'Продавать не продукт,\nа опыт \nи эмоции',
+    x: 33, y: 58, rot: -5
+  },
+  {
+    bg: 'decor/paper/paper-beige.png',
+    pin: 'decor/pins/pin-silver.png',
+    text: 'За кадром:\nлитры кофе, \nдесятки часов работы \nи вдохновение',
+    x: 65, y: 57, rot: 5
+  },
+  {
+    bg: 'decor/paper/paper-lavender.png',
+    pin: 'decor/pins/pin-gold.png',
+    text: 'Кликни на любой\nснимок, чтобы\nоткрыть отчёт ↗',
+    x: 84, y: 16, rot: 7
+  }
+];
+
 /* === КОНТЕНТ АРХИВА === */
 const TEXTURE_URL = 'texture/cream-paper.jpg';
 
@@ -355,7 +442,7 @@ const ARCHIVE_DATA = [
     ]
   },
   {
-    title: 'Определение визуального языка',
+    title: 'Визуальный язык это...',
     theme: 'cream',
     sheets: [
       {
