@@ -76,7 +76,7 @@ body {
   z-index: 5;
 }
 
-.preview-stage.folder-opened .site-header { opacity: 0.3; }
+.preview-stage.folder-opened .site-header { opacity: 0.3; z-index: 1}
 
 .stamp {
   background: #f8f5f0;
@@ -684,7 +684,7 @@ body {
   .folder-wrapper.is-open {
     top: 44% !important;
     height: 41vh !important;
-    z-index: 30;
+    z-index: 30 !important;
   }
 
   .folder-front {
@@ -765,7 +765,10 @@ body {
     transform: translateY(-46vh) rotate(4deg) !important;
     z-index: 50;
   }
-
+  .preview-stage.folder-opened .site-header {
+    opacity: 0;
+    pointer-events: none;
+  }
 }
 @media (max-width: 480px) {
 .site-header {
